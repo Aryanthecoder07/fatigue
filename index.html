@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fatigue Detector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>🧠 AI Fatigue Detector</h1>
+            <p>Powered by Logistic Regression trained on <b>fixed-text.csv</b></p>
+        </div>
+
+        <div class="card" id="morning-card">
+            <div class="card-header">
+                <h2>☀️ Step 1: Morning Baseline</h2>
+                <span class="badge">Required</span>
+            </div>
+            <p>Type the sentence below. This establishes your "Fresh" state.</p>
+            
+            <div class="target-text">The quick brown fox jumps over the lazy dog to analyze complex data.</div>
+            
+            <textarea id="morning-input" placeholder="Start typing here..."></textarea>
+            <button id="btn-morning" onclick="analyzeSession('morning')">Analyze Morning State</button>
+            
+            <div id="morning-stats" class="stats-grid" style="display:none;"></div>
+        </div>
+
+        <div class="card disabled" id="evening-card">
+            <div class="card-header">
+                <h2>🌙 Step 2: Evening Test</h2>
+                <span class="badge" id="eve-badge">Locked</span>
+            </div>
+            <p>Type the same sentence. The AI will detect if your motor skills have degraded.</p>
+            
+            <div class="target-text">The quick brown fox jumps over the lazy dog to analyze complex data.</div>
+            
+            <textarea id="evening-input" placeholder="Complete Step 1 to unlock..." disabled></textarea>
+            <button id="btn-evening" onclick="analyzeSession('evening')" disabled>Check Fatigue</button>
+            
+            <div id="result-display" class="result-box" style="display:none;"></div>
+        </div>
+        
+        <button class="reset-btn" onclick="location.reload()">🔄 Reset Test</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
